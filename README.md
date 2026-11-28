@@ -6,7 +6,7 @@ to build solutions with Open Edge Platform products.
 ---
 
 <!-- BEGIN SKILLS INDEX -->
-<!-- Last updated: 2026-11-28 00:04 UTC -->
+<!-- Last updated: 2026-11-28 17:28 UTC -->
 | Product | Skills |
 |---------|--------|
 | [Agent Harness Install](https://github.com/open-edge-platform/edge-ai-libraries) | [agent-harness-install](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/agent-harness-install) |
@@ -28,9 +28,10 @@ to build solutions with Open Edge Platform products.
 | [Physical AI Train](https://github.com/open-edge-platform/physical-ai-studio) | [pai-benchmark-policy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-benchmark-policy), [pai-export-policy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-export-policy), [pai-train-policy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-train-policy), [pai-work-with-datasets](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-work-with-datasets) |
 | [Scenescape](https://github.com/open-edge-platform/scenescape) | [scenescape-setup](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/scenescape-setup) |
 | [Time Series Analytics Microservice](https://github.com/open-edge-platform/edge-ai-libraries) | [time-series-analytics-user](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/time-series-analytics-user) |
+| [Trusted Compute](https://github.com/open-edge-platform/trusted-compute) | [boot-guard](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/boot-guard), [crypto-capabilities](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/crypto-capabilities), [disk-encryption](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/disk-encryption), [secure-boot](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/secure-boot), [tme](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/tme), [trusted-compute-app-onboarding](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/trusted-compute-app-onboarding), [trusted-compute-install](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/trusted-compute-install) |
 | [UAV Mission Compute SDK](https://github.com/open-edge-platform/federal-and-aerospace-ai-suite) | [uav-mission-compute-sdk](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/uav-mission-compute-sdk) |
 | [Video Search and Summarization](https://github.com/open-edge-platform/edge-ai-libraries) | [vss-deploy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-deploy), [vss-deploy-helm](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-deploy-helm), [vss-search-index](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-search-index), [vss-summarize-video](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-summarize-video) |
-| **Total** | **21 products, 42 skills** |
+| **Total** | **22 products, 49 skills** |
 <!-- END SKILLS INDEX -->
 
 ---
