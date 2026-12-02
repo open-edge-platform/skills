@@ -161,7 +161,7 @@ Check whether the requested models (or similar ones) appear in the model exporte
 
 | Model exporter | Typical Models  | Path |
 |--------|-------------|------|
-| download_other_models.sh | Selected helper models outside Hugging Face and Ultralytics | `scripts/download_models/download_other_models.sh` |
+| download_other_models.py | Selected helper models outside Hugging Face and Ultralytics | `scripts/download_models/download_other_models.py` |
 | download_hf_models.py | HuggingFace models, including VLM models and Transformer-based detection/classification models (RTDETR, CLIP, ViT) | `scripts/download_models/download_hf_models.py` |
 | download_ultralytics_models.py | Specialized model downloader for Ultralytics YOLO models | `scripts/download_models/download_ultralytics_models.py` |
 | download_timm_models.py | TIMM image-classification models hosted on Hugging Face | `scripts/download_models/download_timm_models.py` |
@@ -312,6 +312,15 @@ docker run --init --rm \
     --group-add $(stat -c "%g" /dev/accel/accel*) \
     intel/dlstreamer:latest \
     python3 <app_name>.py
+```
+
+On Intel Core Ultra Series 3 (model 3xx), NPU DMA-BUF zero-copy also needs `/dev/dma_heap/system`. If the device exists on the host, add
+`--device /dev/dma_heap/system --group-add $(stat -c "%g" /dev/dma_heap/system)`. The device is root-only by default, so the host must first
+grant the `render` group access (valid until the next reboot):
+
+```bash
+sudo chgrp render /dev/dma_heap/system
+sudo chmod 0660 /dev/dma_heap/system
 ```
 
 > **Autonomous execution — never wait for user confirmation.**
