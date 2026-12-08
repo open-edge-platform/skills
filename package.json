@@ -3,5 +3,11 @@
   "private": true,
   "dependencies": {
     "skills": "1.9.1"
+  },
+  "overrides": {
+    "tar": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
