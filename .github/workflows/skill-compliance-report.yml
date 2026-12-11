@@ -65,7 +65,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
-          name: skill-spector-report
+          name: skillspector-reports
           path: ./spector-report/
 
       - name: Parse validator report to JSON
