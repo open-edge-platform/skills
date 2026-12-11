@@ -1,5 +1,32 @@
 # Release Notes: Skills
 
+## Version 2026.3
+
+**Release Date**: December 11, 2026
+
+The catalog grows from 15 products and 37 skills to 22 products and 49 skills, adds skills for manufacturing, trusted compute, UAV, and retail store scenarios, and renames the Physical AI skills.
+
+**New**:
+
+* **Agent Harness Install:** The `agent-harness-install` skill installs and manages an AI agent harness (OpenClaw, Deep Agents Code, or Hermes) wired to a local OpenAI-compatible endpoint.
+* **EdgeMart QSR Store POS Agent:** The `edgemart-stack-deploy`, `edgemart-agent-mcp`, and `edgemart-store-services` skills cover deploying the EdgeMart stack, connecting agents to its MCP servers, and running its store event services.
+* **Manufacturing AI Suite:** The `manufacturing-ai-app-builder` skill turns a manufacturing-quality objective into an application plan, and the `manufacturing-app-recipe` skill deploys vision, sensor, and multimodal analytics stacks with Docker Compose.
+* **Trusted Compute:** The `trusted-compute-install` and `trusted-compute-app-onboarding` skills cover installing the stack and running applications on the Kata runtime. The `boot-guard`, `secure-boot`, `tme`, `crypto-capabilities`, and `disk-encryption` skills report platform security state.
+* **UAV Mission Compute SDK:** The `uav-mission-compute-sdk` skill covers setup, camera profiles, missions, and telemetry benchmarking.
+* **OEP CLI Installer:** The `openedge-cli` skill installs, starts, stops, and removes Open Edge Platform modules and profiles.
+
+**Changed**:
+
+* **Physical AI skills renamed:** The `physicalai-train-*` and `physicalai-runtime-*` skills are replaced by `pai-train-policy`, `pai-work-with-datasets`, `pai-export-policy`, `pai-benchmark-policy`, `pai-load-policy`, `pai-configure-inference`, and `pai-run-policy`. The skills for adding a policy, camera backend, and robot integration are removed.
+* **Metro AI Suite:** The Prompt Library entry is now named AI App Builder.
+* **Installation source:** Skills install from the default branch with `npx skills add open-edge-platform/skills`; the `#release-2026.2.0` ref is no longer needed.
+
+**Improved**:
+
+* **Existing skills:** The SceneScape, Model Download, Metro AI Suite, Video Search and Summarization, ChatQnA, DL Streamer Pipeline Server, Multimodal DataPrep, and Time Series Analytics skills include updated instructions, references, and scripts.
+* **Skills CLI:** The pinned `skills` CLI is upgraded from 1.5.23 to 1.9.1, and Node.js 22 or later is required.
+* **Index validation:** `update_skills_index.py` validates repository, ref, skill name, and path values in `skills-config.json` before using them.
+
 ## Version 2026.2
 
 **Release Date**: September 9, 2026
