@@ -71,7 +71,7 @@ plan, add each not-yet-installed delegate:
 npx skills@1.5.23 add https://github.com/<owner>/<repo>/tree/<ref>/<path>/<skill-name>
 
 # For example, DL Streamer's coding agent:
-npx skills@1.5.23 add https://github.com/open-edge-platform/dlstreamer/tree/main/.github/skills/dlstreamer-coding-agent
+npx skills@1.5.23 add https://github.com/open-edge-platform/dlstreamer/tree/v2026.3.0/.github/skills/dlstreamer-coding-agent
 ```
 
 Use the configured `repo`, `ref`, and `path` (including a per-skill path

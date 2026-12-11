@@ -24,10 +24,10 @@
   `vss-search-index` (query).
 - Inferred technology: OpenVINO GPU, multimodal embeddings, VDMS vector DB.
 - Install after approval:
-  - `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/main/microservices/visual-data-preparation-for-retrieval/multimodal-dataprep/.github/skills/multimodal-dataprep-user`
-  - `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/main/microservices/multimodal-embedding-serving/.github/skills/multimodal-embedding-serving-user`
-  - `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/main/sample-applications/video-search-and-summarization/.github/skills/vss-deploy`
-  - `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/main/sample-applications/video-search-and-summarization/.github/skills/vss-search-index`
+  - `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/release-2026.3.0/microservices/visual-data-preparation-for-retrieval/multimodal-dataprep/.github/skills/multimodal-dataprep-user`
+  - `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/release-2026.3.0/microservices/multimodal-embedding-serving/.github/skills/multimodal-embedding-serving-user`
+  - `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/release-2026.3.0/sample-applications/video-search-and-summarization/.github/skills/vss-deploy`
+  - `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/release-2026.3.0/sample-applications/video-search-and-summarization/.github/skills/vss-search-index`
 - Requirements: Docker + Compose v2; disk for the video library + vectors.
 
 **Build (Step 5, after approval):** prepare the media with

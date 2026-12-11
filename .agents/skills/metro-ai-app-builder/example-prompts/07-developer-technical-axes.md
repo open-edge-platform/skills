@@ -39,7 +39,7 @@ an OVMS-ready IR.
   service API.
 - Skills: `model-download-user` (OVMS-ready IR) → OVMS + FFmpeg custom-code path.
 - Install after approval:
-  `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/main/microservices/model-download/.github/skills/model-download-user`
+  `npx skills@1.5.23 add https://github.com/open-edge-platform/edge-ai-libraries/tree/release-2026.3.0/microservices/model-download/.github/skills/model-download-user`
 - Requirements: Docker + Compose v2; an Intel GPU (render/video groups) for the
   AUTO→GPU choice, else CPU; the RTSP URL.
 
