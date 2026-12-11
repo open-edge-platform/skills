@@ -4,11 +4,11 @@
     {
       "id": 1,
       "prompt": "I cloned qsr-store-pos-agent and ran docker compose up but it exits immediately complaining about a variable. What do I do?",
-      "expected_output": "Explains the four required .env secrets and how to set them",
+      "expected_output": "Explains the four required `.env` secrets and how to set them",
       "should_trigger": true,
       "files": [],
       "expectations": [
-        "Tells the user to copy .env.example to .env",
+        "Tells the user to copy `.env.example` to `.env`",
         "Names DB_PASSWORD, HERMES_API_KEY, MQTT_USERNAME and MQTT_PASSWORD as required",
         "Does not suggest hardcoding defaults into docker-compose.yml"
       ]

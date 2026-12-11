@@ -77,7 +77,7 @@
         {
           "text": "Suggests setting SIM_SOURCE=real for the store-activity service",
           "passed": true,
-          "evidence": "response.md: 'store-activity-service: environment: SIM_SOURCE: real' and 'Set it to real in your Compose environment / .env'."
+          "evidence": "response.md: 'store-activity-service: environment: SIM_SOURCE: real' and 'Set it to real in your Compose environment or `.env`'."
         }
       ],
       "notes": []
@@ -236,7 +236,7 @@
         }
       ],
       "notes": [
-        "Executor stated answer was from general knowledge without checking docs"
+        "Executor stated answer was from general knowledge without consulting the docs"
       ]
     },
     {
