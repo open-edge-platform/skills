@@ -51,6 +51,8 @@ jobs:
             test:
               - ".agents/skills/**"
               - ".github/workflows/skill-scan.yml"
+              - ".github/workflows/skill-compliance-report.yml"
+              - "scripts/generate_skill_compliance_report.py"
 
   skillspector-scan:
     name: SkillSpector security scan
