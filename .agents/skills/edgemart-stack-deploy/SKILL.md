@@ -5,7 +5,7 @@ description: >
   Docker Compose stack: Angular frontend, Express backend, PostgreSQL (grocery
   and cafe databases), authenticated Mosquitto MQTT, and the store-activity,
   table-occupancy and footfall services. USE FOR: first-time `docker compose up`,
-  filling in .env secrets, compose startup refusing to run, rebuilding after code
+  filling in `.env` secrets, compose startup refusing to run, rebuilding after code
   changes, port conflicts, unhealthy containers, corporate proxy builds, running
   the backend natively against local Postgres. DO NOT USE FOR: wiring the Hermes
   agent to MCP servers (use edgemart-agent-mcp), calling or seeding the event
@@ -27,18 +27,15 @@ images and wrong hostnames between containers and the host.
 ## When to Use
 
 - The user wants to start, stop, rebuild or debug the stack.
-- `docker compose` fails with "Set DB_PASSWORD in .env" or similar.
+- `docker compose` fails with `Set DB_PASSWORD in .env` or similar.
 - A container is unhealthy, or the Agent Chat tab shows disconnected.
 
 ## Instructions
 
-1. Copy the template and set the four required values. Compose has no defaults for
-   them and refuses to start while any is empty.
-
-   ```bash
-   cp .env.example .env
-   # DB_PASSWORD, HERMES_API_KEY, MQTT_USERNAME, MQTT_PASSWORD
-   ```
+1. Copy `.env.example` to `.env` in the repository root (`cp` on Linux/macOS,
+   `Copy-Item` in PowerShell), then set the four required values: `DB_PASSWORD`,
+   `HERMES_API_KEY`, `MQTT_USERNAME` and `MQTT_PASSWORD`. Compose has no defaults for
+   them and refuses to start while any is empty. Never print or commit the file.
 
    `HERMES_API_KEY` must equal the Hermes gateway's `API_SERVER_KEY`. The MQTT
    account is created by the broker container at start-up from `MQTT_USERNAME` and
@@ -109,7 +106,8 @@ two terminals because `npm run dev` does not return:
 
 ```bash
 # terminal 1, from the repository root
-cd backend && npm install && cp .env.example .env   # edit .env, then:
+cd backend && npm install
+# after creating the backend env file from backend/.env.example, run:
 npm run dev
 
 # terminal 2, from the repository root

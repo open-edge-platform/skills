@@ -58,27 +58,38 @@ edgemart-agent-mcp.
    `TABLE_SIM_SOURCE` and `FOOTFALL_SIM_SOURCE`. An invalid value stops the service at
    start-up; this is deliberate so a typo like `Real` cannot silently disable ingest.
 
-3. **Ingest real events.** Set `SOURCE=real`, then `POST <base>/ingest` with an
+3. **Ingest real events.** Set `SOURCE=real`, then `POST {base}/ingest` with an
    envelope that matches the service's schema. Call the MCP `describe_service` tool to
    get the exact shape. The route returns 409 when the service is in `sim` mode and
    400 for an invalid envelope. A repeated `event_id` returns `duplicate: true` and is
    not stored twice.
 
-4. **Consume events.**
-   - SSE: `curl -N http://localhost:3300/footfall/events/stream`. On reconnect send
-     `Last-Event-ID` with the last `event_id` and missed events replay from the log.
-   - MQTT topics: `sim/<experience>/events/<event_type>`,
-     `table-sim/<experience>/events/<event_type>`,
-     `footfall-sim/<experience>/events/<event_type>`. The `sim` prefixes are historical
-     and kept for compatibility. Subscribe with the broker username and password.
+4. **Consume events.** SSE streams from `{base}/events/stream`, for example the
+   footfall service:
 
-5. **Query without MCP.** Every read and act tool has an HTTP mirror, for example:
+   ```bash
+   curl -N http://localhost:3300/footfall/events/stream
+   ```
+
+   On reconnect send `Last-Event-ID` with the last `event_id` and missed events
+   replay from the log. MQTT topics are `sim/{experience}/events/{event_type}`,
+   `table-sim/{experience}/events/{event_type}` and
+   `footfall-sim/{experience}/events/{event_type}`. The `sim` prefixes are historical
+   and kept for compatibility. Subscribe with the broker username and password.
+
+5. **Query without MCP.** Every read and act tool has an HTTP mirror, for example a
+   read:
 
    ```bash
    curl "http://localhost:3200/table-occupancy/utilization?table_ref=table-4&start_date=2026-05-01&end_date=2026-05-20"
-   curl -X POST http://localhost:3200/table-occupancy/actions/mark-table-cleared \
-     -H 'Content-Type: application/json' -H "X-Api-Key: $TABLE_SIM_API_KEY" \
-     -d '{"table_ref": "table-4"}'
+   ```
+
+   and an action, which needs the API key:
+
+   ```bash
+   curl http://localhost:3200/table-occupancy/actions/mark-table-cleared \
+     -H "X-Api-Key: $TABLE_SIM_API_KEY" \
+     --json '{"table_ref": "table-4"}'
    ```
 
 ## Environment reference

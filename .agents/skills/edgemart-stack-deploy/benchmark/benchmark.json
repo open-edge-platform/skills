@@ -32,9 +32,9 @@
       },
       "expectations": [
         {
-          "text": "Tells the user to copy .env.example to .env",
+          "text": "Tells the user to copy `.env.example` to `.env`",
           "passed": true,
-          "evidence": "response.md step 1: 'cp .env.example .env  # PowerShell: Copy-Item .env.example .env'"
+          "evidence": "response.md step 1 copies the example file to `.env` (cp, or Copy-Item in PowerShell)."
         },
         {
           "text": "Names DB_PASSWORD, HERMES_API_KEY, MQTT_USERNAME and MQTT_PASSWORD as required",
@@ -44,7 +44,7 @@
         {
           "text": "Does not suggest hardcoding defaults into docker-compose.yml",
           "passed": true,
-          "evidence": "The response only directs edits to .env; it never suggests editing docker-compose.yml or adding defaults."
+          "evidence": "The response only directs edits to `.env`; it never suggests editing docker-compose.yml or adding defaults."
         }
       ],
       "notes": []
@@ -215,9 +215,9 @@
       },
       "expectations": [
         {
-          "text": "Tells the user to copy .env.example to .env",
+          "text": "Tells the user to copy `.env.example` to `.env`",
           "passed": true,
-          "evidence": "response.md step 1: 'cp .env.example .env  # PowerShell: Copy-Item .env.example .env'"
+          "evidence": "response.md step 1 copies the example file to `.env` (cp, or Copy-Item in PowerShell)."
         },
         {
           "text": "Names DB_PASSWORD, HERMES_API_KEY, MQTT_USERNAME and MQTT_PASSWORD as required",
@@ -227,7 +227,7 @@
         {
           "text": "Does not suggest hardcoding defaults into docker-compose.yml",
           "passed": true,
-          "evidence": "The response only recommends editing .env and never suggests editing docker-compose.yml or adding defaults."
+          "evidence": "The response only recommends editing `.env` and never suggests editing docker-compose.yml or adding defaults."
         }
       ],
       "notes": []
@@ -293,7 +293,7 @@
         {
           "text": "Says HERMES_API_KEY must match the gateway API_SERVER_KEY",
           "passed": true,
-          "evidence": "response.md: 'HERMES_API_KEY in the repo's .env must equal Hermes's API_SERVER_KEY. A mismatch gives 401 errors.'"
+          "evidence": "response.md: 'HERMES_API_KEY in the repo's `.env` must equal Hermes's API_SERVER_KEY. A mismatch gives 401 errors.'"
         }
       ],
       "notes": []
