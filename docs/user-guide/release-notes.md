@@ -19,7 +19,6 @@ The catalog grows from 15 products and 37 skills to 22 products and 49 skills, a
 
 * **Physical AI skills renamed:** The `physicalai-train-*` and `physicalai-runtime-*` skills are replaced by `pai-train-policy`, `pai-work-with-datasets`, `pai-export-policy`, `pai-benchmark-policy`, `pai-load-policy`, `pai-configure-inference`, and `pai-run-policy`. The skills for adding a policy, camera backend, and robot integration are removed.
 * **Metro AI Suite:** The Prompt Library entry is now named AI App Builder.
-* **Installation source:** Skills install from the default branch with `npx skills add open-edge-platform/skills`; the `#release-2026.2.0` ref is no longer needed.
 
 **Improved**:
 
