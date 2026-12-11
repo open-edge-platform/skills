@@ -19,12 +19,12 @@ nvm install 24
 node -v    # v24.x.x
 npm -v     # 11.x.x
 npx -v     # 11.x.x
-npx skills -v  # 1.5.23
+npx skills -v  # 1.9.1
 ```
 
-> **Note:** If `npx skills add` fails, install the pinned CLI version first:
+> **Note:** Node.js 22 or later is required. If `npx skills add` fails, install the pinned CLI version first:
 > ```bash
-> npm install -g skills@1.5.23
+> npm install -g skills@1.9.1
 > ```
 
 Once Node.js is installed, `npx skills` works without any extra install step.
