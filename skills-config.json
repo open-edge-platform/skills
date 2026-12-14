@@ -12,6 +12,17 @@
       ]
     },
     {
+      "product": "OEP CLI Installer Windows",
+      "repo": "open-edge-platform/edge-ai-libraries",
+      "ref": "main",
+      "path": "frameworks/oep-installer-cli/.github/skills",
+      "skills": [
+        {
+          "name": "openedge-cli-windows"
+        }
+      ]
+    },
+    {
       "product": "DL Streamer",
       "repo": "open-edge-platform/dlstreamer",
       "ref": "main",
