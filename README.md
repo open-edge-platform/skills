@@ -6,7 +6,7 @@ to build solutions with Open Edge Platform products.
 ---
 
 <!-- BEGIN SKILLS INDEX -->
-<!-- Last updated: 2026-12-15 00:04 UTC -->
+<!-- Last updated: 2026-12-15 15:38 UTC -->
 | Product | Skills |
 |---------|--------|
 | [Agent Harness Install](https://github.com/open-edge-platform/edge-ai-libraries) | [agent-harness-install](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/agent-harness-install) |
@@ -24,6 +24,7 @@ to build solutions with Open Edge Platform products.
 | [Multimodal DataPrep microservice](https://github.com/open-edge-platform/edge-ai-libraries) | [multimodal-dataprep-user](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/multimodal-dataprep-user) |
 | [Multimodal Embedding Serving Microservice](https://github.com/open-edge-platform/edge-ai-libraries) | [multimodal-embedding-serving-user](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/multimodal-embedding-serving-user) |
 | [OEP CLI Installer](https://github.com/open-edge-platform/edge-ai-libraries) | [openedge-cli](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/openedge-cli) |
+| [OEP CLI Installer Windows](https://github.com/open-edge-platform/edge-ai-libraries) | [openedge-cli-windows](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/openedge-cli-windows) |
 | [Physical AI Runtime](https://github.com/openvinotoolkit/physicalai) | [pai-configure-inference](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-configure-inference), [pai-load-policy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-load-policy), [pai-run-policy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-run-policy) |
 | [Physical AI Train](https://github.com/open-edge-platform/physical-ai-studio) | [pai-benchmark-policy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-benchmark-policy), [pai-export-policy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-export-policy), [pai-train-policy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-train-policy), [pai-work-with-datasets](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/pai-work-with-datasets) |
 | [Scenescape](https://github.com/open-edge-platform/scenescape) | [scenescape-setup](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/scenescape-setup) |
@@ -31,7 +32,7 @@ to build solutions with Open Edge Platform products.
 | [Trusted Compute](https://github.com/open-edge-platform/trusted-compute) | [boot-guard](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/boot-guard), [crypto-capabilities](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/crypto-capabilities), [disk-encryption](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/disk-encryption), [secure-boot](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/secure-boot), [tme](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/tme), [trusted-compute-app-onboarding](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/trusted-compute-app-onboarding), [trusted-compute-install](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/trusted-compute-install) |
 | [UAV Mission Compute SDK](https://github.com/open-edge-platform/federal-and-aerospace-ai-suite) | [uav-mission-compute-sdk](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/uav-mission-compute-sdk) |
 | [Video Search and Summarization](https://github.com/open-edge-platform/edge-ai-libraries) | [vss-deploy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-deploy), [vss-deploy-helm](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-deploy-helm), [vss-search-index](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-search-index), [vss-summarize-video](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-summarize-video) |
-| **Total** | **22 products, 49 skills** |
+| **Total** | **23 products, 50 skills** |
 <!-- END SKILLS INDEX -->
 
 ---
