@@ -12,9 +12,9 @@ Read this when the user mentions specific object classes/sizes (e.g. "forklifts 
 
 The Object Library is the manager's `Asset3D` model — one entry per detected object class (name
 must match the pipeline's object type string, e.g. `person`, `vehicle`, or a custom class).
-Defining expected size (and optionally a `.glb` 3D model) lets SceneScape use more accurate models
+Defining expected size (and optionally a `.glb` 3D model) lets Scenescape use more accurate models
 for tracking and spatial analytics instead of a generic cuboid. See
-`docs/user-guide/other-topics/how-to-define-object-properties.md` in the SceneScape repo for the
+`docs/user-guide/other-topics/how-to-define-object-properties.md` in the Scenescape repo for the
 full field reference (rotation, physics properties like mass/damping/restitution, etc.).
 
 This is fully REST-scriptable via `POST /api/v1/asset` (create) and `PUT /api/v1/asset/{uid}`
@@ -69,7 +69,7 @@ python scripts/upload_object_asset.py \
   static flag). For less common fields (rotation, damping, restitution, tracking radius, buffer
   sizes), call `POST /api/v1/asset` (create) or `PUT /api/v1/asset/{uid}` (update) directly — see
   the full field reference in
-  [How to Define Object Properties#rest-api-reference](https://github.com/open-edge-platform/scenescape/blob/release-2026.3.0/docs/user-guide/other-topics/how-to-define-object-properties.md#rest-api-reference)
+  [How to Define Object Properties#rest-api-reference](https://github.com/open-edge-platform/scenescape/blob/main/docs/user-guide/other-topics/how-to-define-object-properties.md#rest-api-reference)
   (or the local path `docs/user-guide/other-topics/how-to-define-object-properties.md`).
 - Asset names must be unique; creating an entry with a name that already exists returns a 400 —
   use the update flow above to modify it instead.

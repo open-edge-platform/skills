@@ -233,7 +233,7 @@ cd edge-ai-libraries/microservices/model-download
 # Set env vars
 export HUGGINGFACEHUB_API_TOKEN=<your-hf-token>   # mapped into the container as HF_TOKEN
 export REGISTRY="intel/"
-export TAG=2026.3.0
+export TAG=latest
 
 # Start service (adjust --plugins to match what you need)
 source scripts/run_service.sh up --plugins <comma-separated-list> --model-path $PWD/models
@@ -336,6 +336,6 @@ for model conversion.
 
 **Quick alternative:** For one-shot, ephemeral container use (CI/CD, scripted workflows), use the `get_model.sh` one-liner
 ```bash
-curl -sSLO https://raw.githubusercontent.com/open-edge-platform/edge-ai-libraries/release-2026.3.0/microservices/model-download/scripts/get_model.sh
+curl -sSLO https://raw.githubusercontent.com/open-edge-platform/edge-ai-libraries/main/microservices/model-download/scripts/get_model.sh
 source ./get_model.sh --model-name <model> --hub <hub> --plugins <plugins>
 ```
