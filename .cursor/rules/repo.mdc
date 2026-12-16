@@ -1,0 +1,6 @@
+---
+description: Repo layout, generated files, and workflow for the skills index
+alwaysApply: true
+---
+
+All agent guidance lives in @.github/copilot-instructions.md.

@@ -1062,8 +1062,7 @@ Install with: `INSTALL_INTERNAL_SKILLS=1 npx skills add owner/repo --list`
 
 Skills are portable across 70+ agents, but each agent has implementation
 differences that affect authoring choices. The table below summarises the key
-differences; for per-agent deep-dives (companion config mechanics, monorepo
-layouts, token budget guidance) see [AGENT_COMPAT.md](AGENT_COMPAT.md).
+differences.
 
 ### Summary
 
@@ -1117,4 +1116,3 @@ layouts, token budget guidance) see [AGENT_COMPAT.md](AGENT_COMPAT.md).
 | GitHub Copilot plugins marketplace        | https://awesome-copilot.github.com/plugins/        |
 | Claude plugins marketplace                | https://claude.com/plugins                         |
 | Model Context Protocol (MCP) spec         | https://modelcontextprotocol.io                     |
-| Agent Compatibility Reference             | [AGENT_COMPAT.md](AGENT_COMPAT.md)                 |
