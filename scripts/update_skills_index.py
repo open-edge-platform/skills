@@ -97,7 +97,7 @@ def _validate_skill_path(path: str) -> str:
     return cleaned
 
 
-def validate_config_entries(config_entries: list[dict]) -> None:
+def validate_config_entries(config_entries: list[dict], allow_missing_group: bool = False) -> None:
     """Validate config values before using them in subprocesses or API requests."""
     for entry in config_entries:
         repo = entry.get("repo", "")
@@ -105,7 +105,10 @@ def validate_config_entries(config_entries: list[dict]) -> None:
             raise ValueError(f"unsafe repo value: {repo!r}")
         group = entry.get("group", "")
         if not _GROUP_RE.fullmatch(group):
-            raise ValueError(f"missing or unsafe group for product {entry.get('product')!r}: {group!r}")
+            if allow_missing_group and not group:
+                pass
+            else:
+                raise ValueError(f"missing or unsafe group for product {entry.get('product')!r}: {group!r}")
         if "ref" in entry:
             ref = entry["ref"]
             entry["ref"] = "main" if ref is None or (isinstance(ref, str) and not ref.strip()) else _validate_git_ref(ref)
@@ -452,7 +455,8 @@ def install_skills(config_entries: list[dict], repo_root: Path, dry_run: bool = 
         for entry, skill in members:
             name = _skill_name(skill)
             lock_meta = current_lock.get(name)
-            if not lock_meta:
+            staged_missing = not ((staging_dir / name).is_dir() and not (staging_dir / name).is_symlink())
+            if not lock_meta or staged_missing:
                 # Skill absent after batch add — the CLI's findSkillDirs has a
                 # hardcoded maxDepth=5 so skills nested 6+ levels deep are
                 # silently skipped. Retry with a path-scoped tree URL which
@@ -463,7 +467,7 @@ def install_skills(config_entries: list[dict], repo_root: Path, dry_run: bool = 
                     ref_suffix = f"#{tree_ref}" if tree_ref != "main" else ""
                     tree_source = f"{entry['repo']}/{skill_path}{ref_suffix}"
                     logger.warning(
-                        "Skill '%s' absent after batch add — retrying with path-scoped source %s",
+                        "Skill '%s' absent or missing staged content after batch add — retrying with path-scoped source %s",
                         name, tree_source,
                     )
                     _run(
@@ -473,10 +477,12 @@ def install_skills(config_entries: list[dict], repo_root: Path, dry_run: bool = 
                     )
                     current_lock = load_skills_lock(lock_path)
                     lock_meta = current_lock.get(name)
-            if lock_meta:
-                _promote_staged_skill(staging_dir, skills_dir, entry["group"], name)
             if not lock_meta:
                 logger.error("Skill '%s' missing from skills-lock.json after add", name)
+                has_error = True
+                continue
+            if not _promote_staged_skill(staging_dir, skills_dir, entry["group"], name):
+                logger.error("Skill '%s' failed to promote from staging to skills/%s/%s", name, entry["group"], name)
                 has_error = True
                 continue
             source_path = _skill_path(entry, skill)
@@ -679,7 +685,7 @@ def main():
         base_entries = load_skills_config(Path(args.base_config)) if args.base_config else None
         if base_entries:
             try:
-                validate_config_entries(base_entries)
+                validate_config_entries(base_entries, allow_missing_group=True)
             except ValueError as error:
                 sys.exit(f"Error: {error}")
         if not check_skills_exist(entries, os.environ.get("GITHUB_TOKEN", ""), base_entries):
