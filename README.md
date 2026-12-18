@@ -3,6 +3,18 @@
 This repository is the central hub for **External facing agent skills** to be used by the customers
 to build solutions with Open Edge Platform products.
 
+## Documentation
+
+| Guide | Description |
+|-------|-------------|
+| [Overview](docs/user-guide/index.md) | What skills are and key features of this repository |
+| [Get Started](docs/user-guide/get-started.md) | Install, list, update, and remove skills via `npx skills` |
+| [How It Works](docs/user-guide/how-it-works.md) | Skill loading, index maintenance CI workflow, and lock file |
+| [Release Notes](docs/user-guide/release-notes.md) | Changelog and release history |
+
+
+## Skill Catalog
+
 ---
 
 <!-- BEGIN SKILLS INDEX -->
@@ -36,17 +48,6 @@ to build solutions with Open Edge Platform products.
 <!-- END SKILLS INDEX -->
 
 ---
-
-
-## Documentation
-
-| Guide | Description |
-|-------|-------------|
-| [Overview](docs/user-guide/index.md) | What skills are and key features of this repository |
-| [Get Started](docs/user-guide/get-started.md) | Install, list, update, and remove skills via `npx skills` |
-| [How It Works](docs/user-guide/how-it-works.md) | Skill loading, index maintenance CI workflow, and lock file |
-| [Release Notes](docs/user-guide/release-notes.md) | Changelog and release history |
-
 
 ## Maintaining the Index
 
