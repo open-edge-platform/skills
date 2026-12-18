@@ -756,7 +756,7 @@ skill-validator check -o markdown .github/skills/ >> $GITHUB_STEP_SUMMARY
 
 This repository runs skill validation through the `skill-validator-scan` job in
 [`.github/workflows/skill-scan.yml`](.github/workflows/skill-scan.yml). The job
-uses a pinned Open Edge Platform action to scan `.agents/skills/`; for pull
+uses a pinned Open Edge Platform action to scan `skills/`; for pull
 requests, it enables strict validation and fails the check when findings are
 reported.
 
@@ -846,7 +846,7 @@ Skills with executable scripts receive a **1.3× multiplier**.
 
 This repository runs security scanning through the `skillspector-scan` job in
 [`.github/workflows/skill-scan.yml`](.github/workflows/skill-scan.yml). The job
-uses a pinned Open Edge Platform action to scan `.agents/skills/`. On pull
+uses a pinned Open Edge Platform action to scan `skills/`. On pull
 requests, it applies a `HIGH` severity threshold and fails the check when
 findings meet that threshold; scans triggered by other events are non-blocking.
 

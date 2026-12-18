@@ -24,6 +24,7 @@ class SkillComplianceReportGenerator:
         self.validator_data = {}
         self.spector_data = {}
         self.skills_config = {}
+        self.skills_groups = {}
         self.skills_prompts_url = {}
         self.github_run_id = os.getenv('GITHUB_RUN_ID', '')
         self.github_repo = os.getenv('GITHUB_REPOSITORY', '')
@@ -56,15 +57,17 @@ class SkillComplianceReportGenerator:
             # Build a mapping of skill name to product/component
             for product_entry in config.get('products', []):
                 product_name = product_entry.get('product', '')
+                product_group = product_entry.get('group', '')
                 product_ref = product_entry.get('ref', 'main')
                 for skill in product_entry.get('skills', []):
                     skill_name = skill.get('name', '')
                     if skill_name:
                         self.skills_config[skill_name] = product_name
+                        self.skills_groups[skill_name] = product_group
                         ref = os.getenv("GITHUB_REF_NAME") or "main"
-                        has_prompts = (self.skills_root / skill_name / EXAMPLE_PROMPTS_DIR).is_dir()
+                        has_prompts = (self.skills_root / product_group / skill_name / EXAMPLE_PROMPTS_DIR).is_dir()
                         self.skills_prompts_url[skill_name] = (
-                            f"https://github.com/open-edge-platform/skills/tree/{ref}/.agents/skills/{skill_name}/{EXAMPLE_PROMPTS_DIR}"
+                            f"https://github.com/open-edge-platform/skills/tree/{ref}/skills/{product_group}/{skill_name}/{EXAMPLE_PROMPTS_DIR}"
                             if has_prompts else ""
                         )
             
@@ -199,9 +202,10 @@ class SkillComplianceReportGenerator:
         return metadata
 
     def scan_skills(self):
-        """Scan all skills directories"""
-        for skill_dir in self.skills_root.iterdir():
-            if not skill_dir.is_dir() or skill_dir.name.startswith('.'):
+        """Scan all skills/<group>/<name> directories"""
+        for skill_md in sorted(self.skills_root.glob('*/*/SKILL.md')):
+            skill_dir = skill_md.parent
+            if skill_dir.name.startswith('.'):
                 continue
                 
             skill_name = skill_dir.name
@@ -781,7 +785,7 @@ class SkillComplianceReportGenerator:
 def main():
     """Main entry point"""
     repo_root = Path(__file__).resolve().parent.parent
-    skills_root = repo_root / ".agents/skills"
+    skills_root = repo_root / "skills"
     output_file = repo_root / "skill_summary_output.html"
     skills_config_path = repo_root / "skills-config.json"
 

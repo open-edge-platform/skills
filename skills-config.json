@@ -2,6 +2,7 @@
   "products": [
     {
       "product": "OEP CLI Installer",
+      "group": "oep-cli-installer",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "release-2026.3.0",
       "path": "frameworks/oep-installer-cli/.github/skills",
@@ -13,6 +14,7 @@
     },
     {
       "product": "OEP CLI Installer Windows",
+      "group": "oep-cli-installer",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "main",
       "path": "frameworks/oep-installer-cli/.github/skills",
@@ -24,6 +26,7 @@
     },
     {
       "product": "DL Streamer",
+      "group": "dlstreamer",
       "repo": "open-edge-platform/dlstreamer",
       "ref": "main",
       "path": ".github/skills",
@@ -35,6 +38,7 @@
     },
     {
       "product": "Chat Question and Answer",
+      "group": "chat-question-and-answer",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "release-2026.3.0",
       "path": "sample-applications/chat-question-and-answer-core/.github/skills",
@@ -49,6 +53,7 @@
     },
     {
       "product": "Video Search and Summarization",
+      "group": "video-search-and-summarization",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "release-2026.3.0",
       "path": "sample-applications/video-search-and-summarization/.github/skills",
@@ -69,6 +74,7 @@
     },
     {
       "product": "Multimodal Embedding Serving Microservice",
+      "group": "multimodal-embedding-serving",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "release-2026.3.0",
       "path": "microservices/multimodal-embedding-serving/.github/skills",
@@ -80,6 +86,7 @@
     },
     {
       "product": "Multimodal DataPrep microservice",
+      "group": "multimodal-dataprep",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "release-2026.3.0",
       "path": "microservices/visual-data-preparation-for-retrieval/multimodal-dataprep/.github/skills",
@@ -91,6 +98,7 @@
     },
     {
       "product": "Model Download",
+      "group": "model-download",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "release-2026.3.0",
       "path": "microservices/model-download/.github/skills",
@@ -102,6 +110,7 @@
     },
     {
       "product": "DL Streamer Pipeline Server",
+      "group": "dlstreamer-pipeline-server",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "release-2026.3.0",
       "path": "microservices/dlstreamer-pipeline-server/.github/skills",
@@ -113,6 +122,7 @@
     },
     {
       "product": "Time Series Analytics Microservice",
+      "group": "time-series-analytics",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "release-2026.3.0",
       "path": "microservices/time-series-analytics/.github/skills",
@@ -124,6 +134,7 @@
     },
     {
       "product": "Physical AI Train",
+      "group": "physical-ai",
       "repo": "open-edge-platform/physical-ai-studio",
       "ref": "main",
       "path": "skills/using",
@@ -144,6 +155,7 @@
     },
     {
       "product": "Physical AI Runtime",
+      "group": "physical-ai",
       "repo": "openvinotoolkit/physicalai",
       "ref": "main",
       "path": "skills/using",
@@ -161,6 +173,7 @@
     },
     {
       "product": "Geti",
+      "group": "geti",
       "repo": "open-edge-platform/geti",
       "ref": "develop",
       "path": "skills/application",
@@ -196,6 +209,7 @@
     },
     {
       "product": "Scenescape",
+      "group": "scenescape",
       "repo": "open-edge-platform/scenescape",
       "ref": "release-2026.3.0",
       "path": ".github/skills",
@@ -207,6 +221,7 @@
     },
     {
       "product": "Metro AI Suite - AI App Builder",
+      "group": "metro-ai-suite",
      "repo": "open-edge-platform/metro-ai-suite",
       "ref": "release-2026.3.0",
       "path": "prompt-library/.github/skills",
@@ -218,6 +233,7 @@
     },
     {
       "product": "Metro AI Suite - Vision AI App Recipe",
+      "group": "metro-ai-suite",
       "repo": "open-edge-platform/metro-ai-suite",
       "ref": "release-2026.3.0",
       "path": "metro-vision-ai-app-recipe/.github/skills",
@@ -229,6 +245,7 @@
     },
     {
       "product": "Manufacturing AI Suite - AI App Builder",
+      "group": "manufacturing-ai-suite",
      "repo": "open-edge-platform/manufacturing-ai-suite",
       "ref": "release-2026.3.0",
       "path": ".github/skills",
@@ -240,6 +257,7 @@
     },
     {
       "product": "Manufacturing AI Suite - App Recipe",
+      "group": "manufacturing-ai-suite",
       "repo": "open-edge-platform/manufacturing-ai-suite",
       "ref": "release-2026.3.0",
       "path": ".github/skills",
@@ -251,6 +269,7 @@
     },
     {
       "product": "UAV Mission Compute SDK",
+      "group": "uav-mission-compute-sdk",
       "repo": "open-edge-platform/federal-and-aerospace-ai-suite",
       "ref": "release-2026.3.0",
       "path": "uav-mission-compute-sdk/skills",
@@ -262,6 +281,7 @@
     },
     {
       "product": "Anomalib",
+      "group": "anomalib",
       "repo": "open-edge-platform/anomalib",
       "ref": "main",
       "path": ".agents/skills",
@@ -285,6 +305,7 @@
     },
     {
       "product": "EdgeMart QSR Store POS Agent",
+      "group": "edgemart",
       "repo": "intel-retail/qsr-store-pos-agent",
       "ref": "main",
       "path": ".github/skills",
@@ -302,6 +323,7 @@
     },
     {
       "product": "Agent Harness Install",
+      "group": "agent-harness-install",
       "repo": "open-edge-platform/edge-ai-libraries",
       "ref": "release-2026.3.0",
       "path": "frameworks/agent-harness-install/.github/skills",
@@ -313,6 +335,7 @@
     },
     {
       "product": "Trusted Compute",
+      "group": "trusted-compute",
       "repo": "open-edge-platform/trusted-compute",
       "ref": "main",
       "path": "security-config-agent/skills",

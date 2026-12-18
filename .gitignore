@@ -4,3 +4,4 @@ __pycache__/
 *$py.class
 skills-lock.json
 skill-compliance-report.md
+.agents/skills/

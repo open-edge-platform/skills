@@ -49,7 +49,7 @@ jobs:
         with:
           files_yaml: |
             test:
-              - ".agents/skills/**"
+              - "skills/**"
               - ".github/workflows/skill-scan.yml"
               - ".github/workflows/skill-compliance-report.yml"
               - "scripts/generate_skill_compliance_report.py"
@@ -75,7 +75,7 @@ jobs:
         id: skill-scan
         uses: open-edge-platform/geti-ci/actions/skill-scan@d4d1e54759aac44307b38001996e486a6b7c0569 # skill-scan/v0.2.0
         with:
-          skills-path: .agents/skills/
+          skills-path: skills/
           severity-level: ${{ github.event_name == 'pull_request' && 'HIGH' || github.event.inputs.severity || 'LOW' }}
           fail-on-findings: ${{ github.event_name == 'pull_request' && 'true' || 'false' }}
 
@@ -100,7 +100,7 @@ jobs:
         id: skill-validator
         uses: open-edge-platform/geti-ci/actions/skill-validator@13e6ca440803eebde3c42a24b6201bc36088dc20 # skill-validator/v0.2.4
         with:
-          skills-path: .agents/skills/
+          skills-path: skills/
           strict: 'false'
           fail-on-findings: ${{ github.event_name == 'pull_request' && 'true' || 'false' }}
           allow-dirs: "evals,example-prompts,benchmark"

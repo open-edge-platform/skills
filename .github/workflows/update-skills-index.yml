@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       install:
-        description: "Sync skills into .agents/skills/ (true/false)"
+        description: "Sync skills into skills/<group>/ (true/false)"
         required: false
         default: "true"
       dry_run:
@@ -122,14 +122,14 @@ jobs:
           committer: oep-skills[bot] <330355342+oep-skills[bot]@users.noreply.github.com>
           add-paths: |
             README.md
-            .agents/skills/
+            skills/
           commit-message: |
             chore: sync skills and update README index
 
             Installed/updated selected skills from skills-config.json and rebuilt README.
           title: "chore: sync skills and update README index (${{ steps.date.outputs.date }})"
           body: |
-            Automated sync of `.agents/skills/` and `README.md` from `skills-config.json`
+            Automated sync of `skills/` and `README.md` from `skills-config.json`
             (triggered by `${{ github.event_name }}`).
           # Stable per-base name so reruns update the existing PR instead of opening duplicates.
           branch: "update-skills-index-${{ github.ref_name }}"

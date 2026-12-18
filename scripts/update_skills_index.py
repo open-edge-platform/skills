@@ -7,15 +7,19 @@
 #
 
 """
-Sync selected skills into .agents/skills/ and regenerate skills index section in README.md.
+Sync selected skills into skills/<group>/<name>/ and regenerate skills index section in README.md.
 
 skills-config.json is the single source of truth.  The script:
   1. Reads skills-config.json, removes unconfigured skills, updates existing
      skills, and adds new or relocated skills. Explicit GitHub tree URLs built
      from repo/ref/path/name let product repos use different skill layouts.
-  2. Reads the installed SKILL.md files from .agents/skills/ directly to
-     parse frontmatter, and reads skills-lock.json for upstream repo/path
-     metadata to build GitHub links.
+     `npx skills add` can only write flat into .agents/skills/<name>, so each
+     skill is moved from there into skills/<group>/<name>/ (group comes from
+     the product's `group` field).
+  2. Recreates .agents/skills/ as per-skill symlinks into skills/ (git-ignored)
+     so agents that scan .agents/skills/ one level deep still load the skills.
+  3. Reads the SKILL.md files from skills/ directly to parse frontmatter, and
+     reads skills-lock.json for upstream repo/path metadata to build GitHub links.
 
 Usage:
     python scripts/update_skills_index.py [--dry-run] [--no-install] [--config PATH]
@@ -23,8 +27,8 @@ Usage:
 
 Modes:
     (default)     Sync skills via npx and update README.md skills index.
-    --no-install  Skip npx sync; only rebuild the README.md skills index from
-                  already-installed skills in .agents/skills/ and skills-lock.json.
+    --no-install  Skip npx sync; only refresh the .agents/skills/ symlinks and rebuild
+                  the README.md skills index from skills/ and skills-lock.json.
     --dry-run     Print the npx commands that would run and the generated skills
                   table block to stdout without installing anything or writing files.
     --check-only  Check that added or relocated skills exist at their configured
@@ -36,6 +40,7 @@ import json
 import logging
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -53,6 +58,7 @@ logger = logging.getLogger(__name__)
 
 _REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 _SKILL_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+_GROUP_RE = _SKILL_NAME_RE
 _SKILL_PATH_SEGMENT_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 
 
@@ -97,6 +103,9 @@ def validate_config_entries(config_entries: list[dict]) -> None:
         repo = entry.get("repo", "")
         if not _REPO_RE.fullmatch(repo):
             raise ValueError(f"unsafe repo value: {repo!r}")
+        group = entry.get("group", "")
+        if not _GROUP_RE.fullmatch(group):
+            raise ValueError(f"missing or unsafe group for product {entry.get('product')!r}: {group!r}")
         if "ref" in entry:
             ref = entry["ref"]
             entry["ref"] = "main" if ref is None or (isinstance(ref, str) and not ref.strip()) else _validate_git_ref(ref)
@@ -118,8 +127,8 @@ def load_skills_config(config_path: Path) -> list[dict]:
     """
     Read skills-config.json.  Each product must have:
       repo   — full "org/repo" name  (e.g. "open-edge-platform/dlstreamer")
+      group  — folder under skills/ (each skill lives at skills/<group>/<name>)
       skills — list of skill objects with name and optional path
-                (each skill is installed as .agents/skills/<name>)
     """
     if not config_path.exists():
         sys.exit(f"Error: skills-config.json not found at {config_path}")
@@ -232,6 +241,63 @@ def _lock_source_matches(lock_meta: dict, entry: dict, skill: str | dict) -> boo
     return lock_meta.get("skillPath") == expected_path
 
 
+def _installed_skill_dirs(skills_dir: Path) -> dict[str, Path]:
+    """Map skill name -> skills/<group>/<name> for every committed skill."""
+    found: dict[str, Path] = {}
+    if not skills_dir.is_dir():
+        return found
+    for skill_md in sorted(skills_dir.glob("*/*/SKILL.md")):
+        path = skill_md.parent
+        if path.name in found:
+            raise ValueError(
+                f"duplicate skill name {path.name!r} in groups "
+                f"{found[path.name].parent.name!r} and {path.parent.name!r}"
+            )
+        found[path.name] = path
+    return found
+
+
+def _reset_staging(staging_dir: Path) -> None:
+    """Empty .agents/skills/, which only holds generated files and symlinks."""
+    if not staging_dir.is_dir():
+        return
+    for child in staging_dir.iterdir():
+        if child.is_symlink() or child.is_file():
+            child.unlink()
+        else:
+            shutil.rmtree(child)
+
+
+def _prune_empty_dir(path: Path) -> None:
+    try:
+        path.rmdir()
+    except OSError:
+        pass
+
+
+def _promote_staged_skill(staging_dir: Path, skills_dir: Path, group: str, name: str) -> bool:
+    """Move a freshly installed skill from .agents/skills/<name> to skills/<group>/<name>."""
+    staged = staging_dir / name
+    if not staged.is_dir() or staged.is_symlink():
+        return False
+    dest = skills_dir / group / name
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(staged), str(dest))
+    return True
+
+
+def link_local_skills(skills_dir: Path, staging_dir: Path) -> int:
+    """Recreate .agents/skills/<name> as relative symlinks into skills/<group>/<name>."""
+    skills = _installed_skill_dirs(skills_dir)
+    staging_dir.mkdir(parents=True, exist_ok=True)
+    _reset_staging(staging_dir)
+    for name, path in skills.items():
+        (staging_dir / name).symlink_to(os.path.relpath(path, staging_dir), target_is_directory=True)
+    return len(skills)
+
+
 def check_skills_exist(
     config_entries: list[dict], github_token: str = "", base_entries: list[dict] | None = None
 ) -> bool:
@@ -295,7 +361,8 @@ def install_skills(config_entries: list[dict], repo_root: Path, dry_run: bool = 
         or product entries — pull from it (e.g. edge-ai-libraries spans 5
         entries / 8 skills but is cloned exactly once)
 
-    --agent universal  → installs only into .agents/skills/
+    --agent universal  → `npx skills` installs flat into .agents/skills/ (staging);
+                         each skill is then moved to skills/<group>/<name>
     --copy             → copies files (no symlinks; fully committable)
     --full-depth       → needed since adds now target the repo root instead
                          of a skill-scoped GitHub tree URL
@@ -313,13 +380,15 @@ def install_skills(config_entries: list[dict], repo_root: Path, dry_run: bool = 
 
     # Detect stale skills from disk so removal works even when skills-lock.json
     # is not committed (i.e., starts absent and is written fresh each CI run).
-    local_skills_dir = repo_root / ".agents" / "skills"
-    installed_on_disk = {d.name for d in local_skills_dir.iterdir() if d.is_dir()} if local_skills_dir.is_dir() else set()
-    stale_skills = sorted(installed_on_disk - set(configured))
+    skills_dir = repo_root / "skills"
+    staging_dir = repo_root / ".agents" / "skills"
+    installed_on_disk = _installed_skill_dirs(skills_dir)
+    stale_skills = sorted(set(installed_on_disk) - set(configured))
     relocated_skills = sorted(
         name
         for name, (entry, skill) in configured.items()
-        if name in installed and not _lock_source_matches(installed[name], entry, skill)
+        if (name in installed and not _lock_source_matches(installed[name], entry, skill))
+        or (name in installed_on_disk and installed_on_disk[name].parent.name != entry["group"])
     )
     to_remove = sorted(set(stale_skills) | set(relocated_skills))
 
@@ -328,18 +397,22 @@ def install_skills(config_entries: list[dict], repo_root: Path, dry_run: bool = 
             "Removing %d skill(s) before (re)install (%d stale, %d relocated): %s",
             len(to_remove), len(stale_skills), len(relocated_skills), ", ".join(to_remove),
         )
-        cmd = ["npx", "skills", "remove", *to_remove, "--agent", "universal", "--yes"]
         if dry_run:
-            logger.info("[dry-run] %s", " ".join(cmd))
-        elif _run(cmd, repo_root) != 0:
-            logger.error("Failed to remove skill(s): %s", ", ".join(to_remove))
-            has_error = True
-        elif stale_skills:
-            # skills CLI 1.5.11 removes project files but only prunes its
-            # global lock, so reconcile the project lock explicitly.
+            logger.info("[dry-run] remove %s", ", ".join(to_remove))
+        else:
+            for name in to_remove:
+                path = installed_on_disk.get(name)
+                if path:
+                    shutil.rmtree(path)
+                    _prune_empty_dir(path.parent)
             # Relocated skills keep their (stale) lock entry until the add
             # below overwrites it with the corrected one.
             remove_skills_from_lock(lock_path, stale_skills)
+
+    if not dry_run:
+        # Symlinks left by a previous run would make `npx skills add` write
+        # through into skills/, so start from an empty staging directory.
+        _reset_staging(staging_dir)
 
     # Group every configured skill by (repo, ref) across ALL config entries,
     # so one product repo referenced from several entries (e.g.
@@ -400,6 +473,8 @@ def install_skills(config_entries: list[dict], repo_root: Path, dry_run: bool = 
                     )
                     current_lock = load_skills_lock(lock_path)
                     lock_meta = current_lock.get(name)
+            if lock_meta:
+                _promote_staged_skill(staging_dir, skills_dir, entry["group"], name)
             if not lock_meta:
                 logger.error("Skill '%s' missing from skills-lock.json after add", name)
                 has_error = True
@@ -459,7 +534,7 @@ def parse_frontmatter(skill_md: Path) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# README builder (reads from .agents/skills/ + skills-lock.json)
+# README builder (reads from skills/ + skills-lock.json)
 # ---------------------------------------------------------------------------
 
 def _skills_repo_branch(repo_root: Path) -> str:
@@ -485,7 +560,7 @@ def build_skills_table(skills_lock: dict, local_skills_dir: Path, config_entries
     override. The prompts URL is derived from the local example-prompts directory.
     """
     now = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
-    repo_root = local_skills_dir.parent.parent
+    repo_root = local_skills_dir.parent
     skills_branch = _skills_repo_branch(repo_root)
 
     # Index config extras by individual skill name for quick lookup.
@@ -508,13 +583,14 @@ def build_skills_table(skills_lock: dict, local_skills_dir: Path, config_entries
             print(f"  [skip] {skill_name} — missing source/skillPath in lock", file=sys.stderr)
             continue
 
-        local_skill_md = local_skills_dir / skill_name / "SKILL.md"
+        cfg = config_by_skill.get(skill_name, {})
+        group = cfg["group"]
+        local_skill_md = local_skills_dir / group / skill_name / "SKILL.md"
         fm = parse_frontmatter(local_skill_md)
         if not fm.get("name"):
             print(f"  [skip] {skill_name} — no name in frontmatter", file=sys.stderr)
             continue
 
-        cfg = config_by_skill.get(skill_name, {})
         product = cfg.get("product") or repo.split("/")[-1]
         # Use the canonical repo from config if available; fall back to lock source
         canonical_repo = cfg.get("repo") or repo
@@ -523,7 +599,7 @@ def build_skills_table(skills_lock: dict, local_skills_dir: Path, config_entries
             "product": product,
             "repo_url": f"https://github.com/{canonical_repo}",
             "skill_name": fm["name"],
-            "skill_url": f"https://github.com/open-edge-platform/skills/tree/{skills_branch}/.agents/skills/{skill_name}",
+            "skill_url": f"https://github.com/open-edge-platform/skills/tree/{skills_branch}/skills/{group}/{skill_name}",
         })
 
     rows.sort(key=lambda r: (r["product"], r["skill_name"]))
@@ -577,7 +653,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s", stream=sys.stderr)
 
     repo_root = Path(__file__).resolve().parent.parent
-    local_skills_dir = repo_root / ".agents" / "skills"
+    local_skills_dir = repo_root / "skills"
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true",
@@ -585,7 +661,7 @@ def main():
     parser.add_argument("--install", dest="install", action="store_true", default=True,
                         help="Sync skills via npx skills remove/update/add, then rebuild README.md (default).")
     parser.add_argument("--no-install", dest="install", action="store_false",
-                        help="Skip npx sync; only rebuild the README.md skills index from already-installed skills.")
+                        help="Skip npx sync; only refresh the .agents/skills/ symlinks and rebuild the README.md skills index.")
     parser.add_argument("--check-only", action="store_true",
                         help="Check that configured skills contain a SKILL.md on GitHub, then exit.")
     parser.add_argument("--base-config",
@@ -617,7 +693,12 @@ def main():
         if not success:
             sys.exit(1)
 
-    # Step 2 — update only the skills index section in README.md
+    # Step 2 — point .agents/skills/<name> at skills/<group>/<name> for local agents
+    if not args.dry_run:
+        count = link_local_skills(local_skills_dir, repo_root / ".agents" / "skills")
+        logger.info("Linked %d skill(s) into .agents/skills/", count)
+
+    # Step 3 — update only the skills index section in README.md
     skills_lock = load_skills_lock(repo_root / "skills-lock.json")
     if not skills_lock:
         print("skills-lock.json is empty or missing — README not updated.", file=sys.stderr)

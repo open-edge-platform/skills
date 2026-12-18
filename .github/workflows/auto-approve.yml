@@ -129,7 +129,7 @@ jobs:
           while IFS= read -r file; do
             [ -z "$file" ] && continue
             case "$file" in
-              README.md|.agents/skills/*) ;;
+              README.md|skills/*) ;;
               *)
                 echo "Error: PR touches unexpected file: ${file}"
                 exit 1

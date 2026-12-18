@@ -33,6 +33,12 @@ Skills installed by `npx skills` land in `.agents/skills/<skill-name>/SKILL.md` 
     └── ...
 ```
 
+### Layout in this repository
+
+This repository stores skills grouped by product under `skills/<group>/<skill-name>/SKILL.md`, where `<group>` is the `group` field of the product in `skills-config.json`. `npx skills add open-edge-platform/skills` discovers the nested skills and installs them flat into your project as shown above.
+
+The sync script also recreates `.agents/skills/<skill-name>` as symlinks into `skills/` (git-ignored) so agents that scan `.agents/skills/` one level deep, such as GitHub Copilot in VS Code, load the skills when you work in a clone of this repository.
+
 ## skills-lock.json
 
 Each `npx skills add` or `npx skills update` writes a `skills-lock.json` alongside the installed skills. This file records the source repository, branch/ref, and exact skill path for every installed skill.
