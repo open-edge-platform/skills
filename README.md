@@ -18,7 +18,7 @@ to build solutions with Open Edge Platform products.
 ---
 
 <!-- BEGIN SKILLS INDEX -->
-<!-- Last updated: 2026-12-16 10:10 UTC -->
+<!-- Last updated: 2026-12-19 00:03 UTC -->
 | Product | Skills |
 |---------|--------|
 | [Agent Harness Install](https://github.com/open-edge-platform/edge-ai-libraries) | [agent-harness-install](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/agent-harness-install) |
