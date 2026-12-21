@@ -41,9 +41,6 @@
       "skills": [
         {
           "name": "chatqna-docker-deploy"
-        },
-        {
-          "name": "chatqna-helm-deploy"
         }
       ]
     },
