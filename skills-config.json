@@ -207,7 +207,7 @@
     },
     {
       "product": "Metro AI Suite - AI App Builder",
-     "repo": "open-edge-platform/metro-ai-suite",
+      "repo": "open-edge-platform/metro-ai-suite",
       "ref": "main",
       "path": "prompt-library/.github/skills",
       "skills": [
@@ -229,7 +229,7 @@
     },
     {
       "product": "Manufacturing AI Suite - AI App Builder",
-     "repo": "open-edge-platform/manufacturing-ai-suite",
+      "repo": "open-edge-platform/manufacturing-ai-suite",
       "ref": "main",
       "path": ".github/skills",
       "skills": [
@@ -337,6 +337,49 @@
         },
         {
           "name": "trusted-compute-app-onboarding"
+        }
+      ]
+    },
+    {
+      "product": "Edge Power Tuning",
+      "repo": "open-edge-platform/edge-ai-libraries",
+      "ref": "main",
+      "path": "tools/edge-power-tuning/.agents/skills",
+      "skills": [
+        {
+          "name": "set-power-profile"
+        },
+        {
+          "name": "set-thermal-profile"
+        },
+        {
+          "name": "monitor-power-thermal"
+        },
+        {
+          "name": "generate-platform-stress"
+        },
+        {
+          "name": "generate-openvino-stress"
+        },
+        {
+          "name": "combined-power-thermal-profiling"
+        }
+      ]
+    },
+    {
+      "product": "Edge Device Virtualization",
+      "repo": "open-edge-platform/edge-ai-libraries",
+      "ref": "main",
+      "path": "tools/edge-device-virtualization/.agents/skills",
+      "skills": [
+        {
+          "name": "configure-sriov-vfs"
+        },
+        {
+          "name": "run-cdi-container"
+        },
+        {
+          "name": "show-cdi-sriov-status"
         }
       ]
     }
