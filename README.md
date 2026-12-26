@@ -18,12 +18,12 @@ to build solutions with Open Edge Platform products.
 ---
 
 <!-- BEGIN SKILLS INDEX -->
-<!-- Last updated: 2026-12-16 10:10 UTC -->
+<!-- Last updated: 2026-12-26 00:04 UTC -->
 | Product | Skills |
 |---------|--------|
 | [Agent Harness Install](https://github.com/open-edge-platform/edge-ai-libraries) | [agent-harness-install](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/agent-harness-install) |
 | [Anomalib](https://github.com/open-edge-platform/anomalib) | [anomalib-adding-a-datamodule](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/anomalib-adding-a-datamodule), [anomalib-adding-a-model](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/anomalib-adding-a-model), [anomalib-benchmarking](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/anomalib-benchmarking), [anomalib-tiled-ensemble](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/anomalib-tiled-ensemble), [anomalib-training](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/anomalib-training) |
-| [Chat Question and Answer](https://github.com/open-edge-platform/edge-ai-libraries) | [chatqna-docker-deploy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/chatqna-docker-deploy), [chatqna-helm-deploy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/chatqna-helm-deploy) |
+| [Chat Question and Answer](https://github.com/open-edge-platform/edge-ai-libraries) | [chatqna-docker-deploy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/chatqna-docker-deploy) |
 | [DL Streamer](https://github.com/open-edge-platform/dlstreamer) | [dlstreamer-coding-agent](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/dlstreamer-coding-agent) |
 | [DL Streamer Pipeline Server](https://github.com/open-edge-platform/edge-ai-libraries) | [dlsps-user](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/dlsps-user) |
 | [EdgeMart QSR Store POS Agent](https://github.com/intel-retail/qsr-store-pos-agent) | [edgemart-agent-mcp](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/edgemart-agent-mcp), [edgemart-stack-deploy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/edgemart-stack-deploy), [edgemart-store-services](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/edgemart-store-services) |
@@ -44,7 +44,7 @@ to build solutions with Open Edge Platform products.
 | [Trusted Compute](https://github.com/open-edge-platform/trusted-compute) | [boot-guard](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/boot-guard), [crypto-capabilities](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/crypto-capabilities), [disk-encryption](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/disk-encryption), [secure-boot](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/secure-boot), [tme](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/tme), [trusted-compute-app-onboarding](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/trusted-compute-app-onboarding), [trusted-compute-install](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/trusted-compute-install) |
 | [UAV Mission Compute SDK](https://github.com/open-edge-platform/federal-and-aerospace-ai-suite) | [uav-mission-compute-sdk](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/uav-mission-compute-sdk) |
 | [Video Search and Summarization](https://github.com/open-edge-platform/edge-ai-libraries) | [vss-deploy](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-deploy), [vss-deploy-helm](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-deploy-helm), [vss-search-index](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-search-index), [vss-summarize-video](https://github.com/open-edge-platform/skills/tree/main/.agents/skills/vss-summarize-video) |
-| **Total** | **23 products, 50 skills** |
+| **Total** | **23 products, 49 skills** |
 <!-- END SKILLS INDEX -->
 
 ---
