@@ -14,7 +14,7 @@
 
 **Discovery (Step 2):** verb *ask/answer* + object *documents* + Docker →
 **`chatqna-docker-deploy`** (not in this repo; install from
-`open-edge-platform/edge-ai-libraries`). If Kubernetes → `chatqna-helm-deploy`.
+`open-edge-platform/edge-ai-libraries`).
 
 **Plan (Step 4 — awaits confirmation):**
 - Deliverable: ChatQnA Core running via Docker Compose; web chat UI grounded on
