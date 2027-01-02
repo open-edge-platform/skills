@@ -153,7 +153,7 @@ recipe** (Q8) is specified, load [`references/API_RECIPES.md`](references/API_RE
 | "Multi-camera / spatial / cross-camera tracking of a scene" (whole-scene view) | **`scenescape-setup`** (directly — multi-camera spatial analytics) |
 | "Build a custom vision pipeline / sample app in code" | **`dlstreamer-coding-agent`** |
 | "Migrate / convert / port an NVIDIA DeepStream pipeline to Intel DL Streamer" | **`dlstreamer-coding-agent`** |
-| "Chatbot / Q&A / RAG over my documents" — Docker | **`chatqna-docker-deploy`**; Kubernetes → **`chatqna-helm-deploy`** |
+| "Chatbot / Q&A / RAG over my documents" — Docker | **`chatqna-docker-deploy`** |
 | "Search / summarize my video library" | **`vss-deploy`** (+ `vss-search-index` / `vss-summarize-video`); k8s → **`vss-deploy-helm`** |
 | "Embed text/images/videos for similarity search" | **`multimodal-embedding-serving-user`** |
 | "Prepare / ingest videos and images for retrieval" | **`multimodal-dataprep-user`** |
@@ -166,7 +166,9 @@ recipe** (Q8) is specified, load [`references/API_RECIPES.md`](references/API_RE
 | UAV Mission Compute SDK setup / operation | **`uav-mission-compute-sdk`** |
 
 If nothing fits, say so plainly and suggest the closest catalog entry or a
-custom-code path — do not invent a skill.
+custom-code path — do not invent a skill. For a Kubernetes ChatQnA request,
+check the live catalog; if no matching delegate exists, say so and offer Docker
+Compose or a custom path without treating either as the requested cluster deploy.
 
 ### Step 3 — Decide the deliverable & infer technology
 
@@ -190,10 +192,9 @@ Present a concise plan and **stop for approval**. Include:
   (e.g. `HF_TOKEN`) — surfaced from the delegate's `compatibility`.
 - **Any skill that must be installed** with the exact `npx skills@1.5.23 add` command.
 - **Deployment-target alternative** — whenever the chosen delegate has a
-  Kubernetes/Helm sibling (`chatqna-helm-deploy` for `chatqna-docker-deploy`,
-  `vss-deploy-helm` for `vss-deploy`), always add a one-line *"on Kubernetes →
-  use `<helm-skill>`"* note, even when the user picked Docker, so the cluster
-  path is visible.
+  Kubernetes/Helm sibling (such as `vss-deploy-helm` for `vss-deploy`), always
+  add a one-line *"on Kubernetes → use `<helm-skill>`"* note, even when the
+  user picked Docker, so the cluster path is visible.
 - **Follow-on path** — when the deliverable is an intermediate artifact rather
   than a running app (e.g. a trained/exported/quantized model IR from the
   `getitune-*` pipeline, or a downloaded/converted model), always state the
