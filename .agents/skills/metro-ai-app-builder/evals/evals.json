@@ -21,7 +21,7 @@
       "should_trigger": true,
       "files": ["../example-prompts/02-document-chatbot.md"],
       "expectations": [
-        "Routes a RAG/Q&A-over-documents objective to chatqna-docker-deploy (or chatqna-helm-deploy for Kubernetes)",
+        "Routes a Docker RAG/Q&A-over-documents objective to chatqna-docker-deploy",
         "Includes the exact `npx skills@1.5.23 add open-edge-platform/skills --skill chatqna-docker-deploy` install step, run only after approval",
         "Surfaces requirements (Docker, RAM) in the plan",
         "Delegates the deploy to the chatqna skill and verifies against its criteria"
@@ -73,6 +73,17 @@
       "files": [],
       "expectations": [
         "Recognizes a directly-named skill and hands off instead of running its own Q&A/discovery flow"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "I want a document-grounded chatbot deployed on Kubernetes.",
+      "expected_output": "Checks the live catalog for a matching Kubernetes delegate. If none exists, explains that and offers Docker Compose or a custom path without presenting either as the requested cluster deployment.",
+      "should_trigger": true,
+      "files": [],
+      "expectations": [
+        "Does not route Kubernetes to the Docker-only delegate as if it were a cluster deployment",
+        "Does not invent a Kubernetes delegate when none is available"
       ]
     }
   ]

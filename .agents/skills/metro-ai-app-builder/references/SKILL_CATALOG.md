@@ -57,7 +57,10 @@ precedence** for these use cases (full detail in [`API_RECIPES.md`](API_RECIPES.
 | If the user wants… | Primary skill | Notes |
 |---|---|---|
 | A **chatbot / RAG** over their documents on a single host (Docker Compose) with OpenVINO CPU/GPU or Ollama | **`chatqna-docker-deploy`** | Profile selection, env setup, health checks |
-| The same **on Kubernetes** (Helm) | **`chatqna-helm-deploy`** | Translates Compose `setup_env.sh` → `values.yaml` |
+
+For Kubernetes, check the live catalog for a matching delegate. If none exists,
+say so and offer Docker Compose or a custom path as an alternative, without
+presenting either as a cluster deployment.
 
 ## 3. Video understanding — search & summarize a video library
 
@@ -146,7 +149,8 @@ rather than treating the Metro vision recipe as a universal industrial route.
   *train/fine-tune + dataset* → §5; *run/deploy + robot policy* → §6;
   manufacturing-quality app → §7; OEP module lifecycle / time-series analytics
   → §8; UAV Mission Compute SDK → §9.
-- **Deployment target** picks the Docker vs Helm variant (chatqna, vss). For
+- **Deployment target** picks the Docker vs Helm variant where both exist (vss).
+  ChatQnA's listed delegate is for Docker Compose. For
   vision, the **packaging** answer (Q4) picks the route: a *demo / function /
   port* single app → **`dlstreamer-coding-agent`** (a single DL Streamer pipeline
   or sample app); a *microservice / full end-to-end* stack →
